@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swabero* | Digital Space</title>
+    <style>
+        /* Modern Tech Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap');
+
+        /* Enable Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: 
+                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)),
+                url('https://media.discordapp.net/attachments/1468666509273600134/1478709060856447026/lv_0_20260304190052.gif?ex=69d98161&is=69d82fe1&hm=8b7715289293325cc5fe270647ab90c5a88f4a5ae14c1c93e4960a95508130fb&=&width=761&height=429') 
+                no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            font-family: 'Kraven', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .title, .enter-text, nav a {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* ─────────────── SPLASH SCREEN ─────────────── */
+        #splash {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 1s ease;
+        }
+
+        #splash.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .enter-text {
+            font-size: 3em;
+            letter-spacing: 0.3em;
+            text-shadow: 0 0 20px #00d4ff;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 10px #00d4ff); }
+            50% { opacity: 0.5; filter: drop-shadow(0 0 30px #ff00ff); }
+        }
+
+        /* ─────────────── HEADER & NAV ─────────────── */
+        .header {
+            padding: 60px 20px 20px;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 5em;
+            letter-spacing: 0.2em;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5));
+        }
+
+        nav {
+            margin: 30px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+        }
+
+        nav a {
+            color: #00d4ff;
+            margin: 0 20px;
+            font-size: 1.1em;
+            text-decoration: none;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: #ff00ff;
+            text-shadow: 0 0 15px #ff00ff;
+        }
+
+        /* ─────────────── CONTENT SECTIONS ─────────────── */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .banner-gif {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .description-box {
+            font-size: 1.3em;
+            line-height: 1.6;
+            background: rgba(0,0,0,0.6);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid #00d4ff;
+            margin-top: 20px;
+        }
+
+        /* ─────────────── LEADER & MEMBERS ─────────────── */
+        .leader-card {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #00ff88;
+            display: inline-block;
+            transition: 0.4s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.4);
+        }
+
+        .leader-card img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid #00ff88;
+            margin-bottom: 15px;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .member {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            text-decoration: none;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .member:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #ff00ff;
+        }
+
+        .member img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 2px solid #00d4ff;
+        }
+
+        /* ─────────────── SHOP ─────────────── */
+        .shop-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .item-card {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .item-card:hover {
+            border-color: #ff00ff;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+        }
+
+        .item-icon { font-size: 3em; margin-bottom: 10px; display: block; }
+        .item-price { color: #00ff88; font-weight: bold; font-size: 1.4em; }
+
+        .discord-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #5865F2, #7289DA);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        /* ─────────────── FOOTER & CONTROLS ─────────────── */
+        .music-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #00d4ff;
+            z-index: 1000;
+        }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            opacity: 0.5;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body id="top"> <div id="splash">
+        <h1 class="enter-text">[ SWABERO CLICK ..... ]</h1>
+    </div>
+
+    <div id="main-content">
+        <header class="header">
+            <h1 class="title">SWABERO</h1>
+            <nav>
+                <a href="#top">Home</a>
+                <a href="#members">Core</a>
+                <a href="#shop">Market</a>
+                <a href="#affiliate">Connect</a>
+            </nav>
+        </header>
+
+        <section id="home">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <img class="banner-gif" src="https://cdn.discordapp.com/attachments/1496040478909399152/1496040722414174329/standard_2.gif?ex=69fa3c3f&is=69f8eabf&hm=dcc8d63a9d704e8f2a8e8105f33da8ede4323f86b3ddd5ac99a375ba9ddc9608&">
+            </div>
+            <p class="description-box">
+                Swabero is a digital frontier where code meets creativity. 
+                We specialize in technical exploration, modification, and high-performance scripting environments.
+            </p>
+        </section>
+
+        <section id="leader">
+            <h2 style="margin-bottom:30px; color:#00ff88;">Founder</h2>
+            <a href=":" target="_blank" class="leader-card">
+                <img src="https://cdn.discordapp.com/attachments/1496040478909399152/1496040723194318900/lv_0_20260310044723-ezgif.com-resize.gif?ex=69fa3c3f&is=69f8eabf&hm=79c89ad0fe337168b519c6b249697c63df6dd4c963ad3c90aa06a65261b2433a&"Kraven">
+                <h3>Kraven</h3>
+                <p style="color:#00ff88; font-size: 0.8em; letter-spacing: 2px;">Kraven </p>
+            </a>
+        </section>
+
+     <a href="https://discord.com/users/951964989646843985" target="_blank" class="member">
+            <img src="https://images-ext-1.discordapp.net/external/cj57ZNR6JUB-tr5b2Qytr8qbwd9735QlTUTcfobMs2c/%3Fsize%3D1024/https/cdn.discordapp.com/avatars/951964989646843985/59ce1653fbe8c103e901fe6d04a2cd8f.png?format=webp&amp;quality=lossless" alt="Shushin">
+            <p>Tresee<br><span style="font-size: 0.8em; opacity: 0.7;"></span></p>
+        </a>
+
+        <a href="https://discord.com/users/814362924314656769" target="_blank" class="member">
+            <img src="https://cdn.discordapp.com/attachments/1484442177454211087/1501016781186400307/IMG_20260505_075659.jpg?ex=69fa8a50&is=69f938d0&hm=d89c5f6d36e7d1f52824de66f5a8c0b2491b976021f853bd49073b89cf2bbbbc&" alt="Cruz">
+            <p>Cruz<br><span style="font-size: 0.8em; opacity: 0.7;"></span></p>
+        </a>
+
+        <a href="https://discord.com/users/1481486504982347959" target="_blank" class="member">
+            <img src="https://cdn.discordapp.com/avatars/1072136527028682822/f89457258a0aea055214c523463eeab5.png?size=4096&ignore=true)." alt="yb">
+            <p>Yb<br><span style="font-size: 0.8em; opacity: 0.7;"></span></p>
+        </a>
+
+        <a href="https://discord.com/users/1060496592970448907" target="_blank" class="member">
+            <img src="https://images-ext-1.discordapp.net/external/ja5EeXw4yOlKzG013qT4jaZtzdJkDW8tYz5q-9CDoPw/%3Fsize%3D1024/https/cdn.discordapp.com/avatars/1060496592970448907/a452da13283d137c2f3624ca2c6e07c2.png?format=webp&quality=lossless&width=172&height=172" alt="Swb">
+            <p>B<br><span style="font-size: 0.8em; opacity: 0.7;"></span></p>
+        </a>
+
+        <a href="https://discord.com/users/1038674139281625151" target="_blank" class="member">
+            <img src="https://cdn.discordapp.com/avatars/1487768359452803194/5a7bef71d002b2bb26c588b5f6ee3d36.png?size=4096&ignore=true)." alt="Frnxcis">
+            <p>Francis<br><span style="font-size: 0.8em; opacity: 0.7;"></span></p>
+        </a>
+
+        <a href="https://discord.com/users/951964989646843985" target="_blank" class="member">
+            <img src="https://images-ext-1.discordapp.net/external/cj57ZNR6JUB-tr5b2Qytr8qbwd9735QlTUTcfobMs2c/%3Fsize%3D1024/https/cdn.discordapp.com/avatars/951964989646843985/59ce1653fbe8c103e901fe6d04a2cd8f.png?format=webp&amp;quality=lossless" alt="Shushin">
+            <p>Tresee<br><span style="font-size: 0.8em; opacity: 0.7;"></span></p>
+        </a>
+
+        <a href="https://discord.com/users/814362924314656769" target="_blank" class="member">
+            <img src="https://cdn.discordapp.com/attachments/1484442177454211087/1501016781186400307/IMG_20260505_075659.jpg?ex=69fa8a50&is=69f938d0&hm=d89c5f6d36e7d1f52824de66f5a8c0b2491b976021f853bd49073b89cf2bbbbc&" alt="Cruz">
+            <p>Cruz<br><span style="font-size: 0.8em; opacity: 0.7;"></span></p>
+        </a>
+
+        <a href="https://discord.com/users/1481486504982347959" target="_blank" class="member">
+            <img src="https://cdn.discordapp.com/avatars/1072136527028682822/f89457258a0aea055214c523463eeab5.png?size=4096&ignore=true)." alt="yb">
+            <p>Yb<br><span style="font-size: 0.8em; opacity: 0.7;"></span></p>
+        </a>
+
+        <a href="https://discord.com/users/919191999125524510" target="_blank" class="member">
+            <img src="https://cdn.discordapp.com/avatars/1322534074304299090/f68278a22ad114e7301fa7997e40fbd0.png?size=4096&ignore=true)." alt="Shin">
+            <p>Shin</p>
+        </a>
+
+        <a href="https://discord.com/users/1072136527028682822" target="_blank" class="member">
+            <img src="https://cdn.discordapp.com/attachments/1484442177454211087/1498542129402613770/1776913109690.jpg?ex=69fa1b5d&is=69f8c9dd&hm=d67bdbd64901daf6ec338640eb4d2e42b58bff1d11d7723008e3682b431cbbd4&" alt="Kardeng">
+            <p>Kardeng</p>
+        </a>
+    </div>
+</section>
+
+        <section id="shop">
+            <h2>Terminal Shop</h2>
+            <a class='discord-btn' href='/checkout'>Enter Here to Market</a>
+        </section>
+
+        <section id="affiliate">
+            <h2>Affiliate</h2>
+            <p style="font-size: 1.5em; max-width: 800px; margin: 0 auto 40px; opacity: 0.9;">
+                Join our growing community and connect with fellow creators!
+            </p>
+            <a href="https://discord.gg/G2k3y8jRT" target="_blank" class="discord-btn">
+                Discord Link
+            </a>
+        </section>
+
+        <footer>
+            <p>DESIGNED BY Tresee &copy; 2026 SWABERO PROTOCOL</p>
+        </footer>
+    </div>
+
+    <div class="music-controls">
+        <button id="music-toggle" style="background:none; border:none; color:#fff; cursor:pointer;">🔇 OFF</button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.2">
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="/assets/music.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        const splash = document.getElementById('splash');
+        const audio = document.getElementById('bg-music');
+        const toggleBtn = document.getElementById('music-toggle');
+        const volumeSlider = document.getElementById('volume-slider');
+
+        splash.addEventListener('click', () => {
+            splash.classList.add('hidden');
+            audio.play().then(() => { toggleBtn.textContent = '🔊 ON'; });
+        });
+
+        toggleBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                toggleBtn.textContent = '🔊 ON';
+            } else {
+                audio.pause();
+                toggleBtn.textContent = '🔇 OFF';
+            }
+        });
+
+        volumeSlider.addEventListener('input', (e) => { audio.volume = e.target.value; });
+
+        // Security Layer
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key)) || (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
